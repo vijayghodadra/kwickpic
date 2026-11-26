@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*$py.class
+data/
+*.db
+*.sqlite3
+.env
+.venv
+*.bat
+test_api.py
