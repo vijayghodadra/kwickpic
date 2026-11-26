@@ -15,13 +15,13 @@ class FaceRecognitionEngine:
     - ResNet50 ArcFace deep embedding extraction (512-dimensional, L2-normalized)
     - Multi-angle selfie matching (Front, Left, Right) with vectorized Cosine Similarity
     """
-    def __init__(self, model_name: str = "buffalo_l", ctx_id: int = 0, det_size: tuple = (640, 640)):
+    def __init__(self, model_name: str = "buffalo_sc", ctx_id: int = 0, det_size: tuple = (640, 640)):
         self.model_name = model_name
         self.embedding_dim = 512
-        print(f"Loading InsightFace engine with model '{model_name}'...")
+        print(f"Loading InsightFace engine with model '{model_name}' (optimized for 512MB RAM)...")
         self.app = FaceAnalysis(name=model_name, providers=['CPUExecutionProvider'])
         self.app.prepare(ctx_id=ctx_id, det_size=det_size)
-        print(f"InsightFace engine '{model_name}' ready (512-dim embeddings, SCRFD detector)!")
+        print(f"InsightFace engine '{model_name}' ready (512-dim ArcFace embeddings, SCRFD detector)!")
 
     def load_image(self, image_source: Union[bytes, str]) -> np.ndarray:
         """

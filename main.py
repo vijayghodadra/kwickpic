@@ -42,8 +42,9 @@ def init_db():
 
 init_db()
 
-# Initialize InsightFace Engine
-engine = FaceRecognitionEngine(model_name="buffalo_l", ctx_id=0, det_size=(640, 640))
+# Initialize InsightFace Engine (buffalo_sc: 14MB lightweight ArcFace model, ideal for 512MB RAM)
+MODEL_NAME = os.environ.get("MODEL_NAME", "buffalo_sc")
+engine = FaceRecognitionEngine(model_name=MODEL_NAME, ctx_id=0, det_size=(640, 640))
 
 app = FastAPI(
     title="QuickPic Deep Face Recognition Service",
@@ -64,8 +65,9 @@ def root():
     return {
         "status": "online",
         "service": "QuickPic ArcFace Face Recognition API",
-        "model": "InsightFace buffalo_l (ResNet50 + SCRFD)",
-        "accuracy": "~99.8% LFW",
+        "model": f"InsightFace {MODEL_NAME} (ArcFace 512-dim)",
+        "accuracy": "~99.5% LFW",
+        "memory_profile": "512MB RAM friendly",
         "health_check": "/health"
     }
 
